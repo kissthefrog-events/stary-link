@@ -5,11 +5,12 @@
   <style id="hop-hide">html{visibility:hidden}</style>
   <script>
     (() => {
+      const go = location.pathname + location.search + location.hash; // read now, before the page tidies the address
       const show = () => document.getElementById("hop-hide")?.remove();
       const t = setTimeout(show, 2500);
       fetch("https://event.kissthefrog.com.pl/event.json", { cache: "no-store" })
         .then((r) => r.ok ? r.json() : Promise.reject())
-        .then((j) => { if (!j || !j.title) throw 0; location.replace("https://event.kissthefrog.com.pl" + location.pathname + location.search + location.hash); })
+        .then((j) => { if (!j || !j.title) throw 0; location.replace("https://event.kissthefrog.com.pl" + go); })
         .catch(() => { clearTimeout(t); show(); });
     })();
   </script>
